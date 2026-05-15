@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+
+<style>
+body {
+  background: black;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.credit {
+  position: absolute;
+  top: 10px;
+  font-size: 12px;
+  color: #aaa;
+  opacity: 0.8;
+}
+
+.calculator {
+  width: 320px;
+}
+
+#display {
+  text-align: right;
+  font-size: 50px;
+  padding: 20px 10px;
+  min-height: 80px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+button {
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  font-size: 22px;
+  color: white;
+}
+
+.gray { background: #a5a5a5; color: black; }
+.dark { background: #333; }
+.orange { background: #ff9500; }
+
+#videoContainer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 90%;
+  max-width: 400px;
+  background: black;
+  border-radius: 15px;
+  overflow: hidden;
+  display: none;
+  z-index: 999;
+  transition: 0.3s;
+}
+
+#videoContainer.show {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+video {
+  width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="credit">CREATED BY JOHNBY</div>
+
+<div class="calculator">
+  <div id="display">0</div>
+
+  <div class="buttons">
+    <button class="gray" onclick="clearDisplay()">AC</button>
+    <button class="gray" onclick="press('%')">%</button>
+    <button class="gray" onclick="toggleSign()">±</button>
+    <button class="orange" onclick="press('/')">÷</button>
+
+    <button class="dark" onclick="press('7')">7</button>
+    <button class="dark" onclick="press('8')">8</button>
+    <button class="dark" onclick="press('9')">9</button>
+    <button class="orange" onclick="press('*')">×</button>
+
+    <button class="dark" onclick="press('4')">4</button>
+    <button class="dark" onclick="press('5')">5</button>
+    <button class="dark" onclick="press('6')">6</button>
+    <button class="orange" onclick="press('-')">−</button>
+
+    <button class="dark" onclick="press('1')">1</button>
+    <button class="dark" onclick="press('2')">2</button>
+    <button class="dark" onclick="press('3')">3</button>
+    <button class="orange" onclick="press('+')">+</button>
+
+    <button class="dark" onclick="press('0')">0</button>
+    <button class="dark" onclick="press('.')">.</button>
+    <button class="orange" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<div id="videoContainer" onclick="closeVideo()">
+  <video id="myVideo" autoplay></video>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function press(val){
+  if(display.innerText === "0") display.innerText = "";
+  display.innerText += val;
+}
+
+function clearDisplay(){
+  display.innerText = "0";
+  closeVideo();
+}
+
+function toggleSign(){
+  display.innerText = String(eval(display.innerText) * -1);
+}
+
+function calculate(){
+  try{
+    let expr = display.innerText.replace(/\s/g,'');
+    let result = eval(expr);
+
+    if(expr === "1+1"){
+      playVideo("https://files.catbox.moe/4qdqit.mp4");
+    }
+    else if(expr === "2+2"){
+      playVideo("https://files.catbox.moe/p4gn8b.mp4");
+    }
+    else if(expr === "3+5"){
+      playVideo("https://files.catbox.moe/7x4cj4.mp4");
+    }
+    else if(expr === "4+20"){
+      playVideo("https://files.catbox.moe/bb867v.mp4");
+    }
+    else if(expr === "5+5"){
+      playVideo("https://files.catbox.moe/6nr628.mp4");
+    }
+    else if(expr === "10+10"){
+      playVideo("https://files.catbox.moe/vz0n1w.mp4");
+    }
+    else if(expr === "120+120"){
+      playVideo("https://files.catbox.moe/l2yn12.mp4");
+    }
+    else if(expr === "150+160"){
+      playVideo("https://files.catbox.moe/6v3ilu.mp4");
+    }
+    else if(expr === "170+67"){
+      playVideo("https://files.catbox.moe/nj6avf.mp4");
+    }
+    else if(expr === "380+680"){
+      playVideo("https://files.catbox.moe/z5c2to.mp4");
+    }
+    else{
+      display.innerText = result;
+    }
+
+  }catch{
+    display.innerText = "Error";
+  }
+}
+
+function playVideo(src){
+  let container = document.getElementById("videoContainer");
+  let video = document.getElementById("myVideo");
+
+  video.src = src;
+  container.style.display = "block";
+
+  setTimeout(()=>{
+    container.classList.add("show");
+  },50);
+
+  video.currentTime = 0;
+  video.play();
+}
+
+function closeVideo(){
+  let container = document.getElementById("videoContainer");
+  let video = document.getElementById("myVideo");
+
+  video.pause();
+  container.classList.remove("show");
+
+  setTimeout(()=>{
+    container.style.display = "none";
+  },200);
+}
+</script>
+
+</body>
+</html>
